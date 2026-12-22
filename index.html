@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Year of Us 💗</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap');
+  :root{--night:#14071f;--plum:#2a0e3a;--rose:#ff6fa5;--soft:#ffb3d1;--gold:#f6d28b;--cream:#fff3f8;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:'Quicksand',sans-serif;color:var(--cream);overflow-x:hidden;
+    background:radial-gradient(circle at 20% 0%,#5a1a55 0%,transparent 45%),radial-gradient(circle at 90% 30%,#7a1f4f 0%,transparent 40%),linear-gradient(180deg,var(--night) 0%,var(--plum) 100%);
+    background-attachment:fixed;}
+  .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .star{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:twinkle 3s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:0.15;transform:scale(0.7);}50%{opacity:1;transform:scale(1.3);}}
+  .deco{position:absolute;opacity:0.45;animation:drift linear infinite;}
+  @keyframes drift{0%{transform:translateY(110vh) rotate(0deg);}100%{transform:translateY(-15vh) rotate(360deg);}}
+  section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7vh 6vw;}
+  .eyebrow{text-transform:uppercase;letter-spacing:0.4em;font-size:0.75rem;font-weight:700;color:var(--soft);opacity:0.85;margin-bottom:1.2rem;}
+
+  .hero h1{font-family:'Dancing Script',cursive;font-weight:700;font-size:clamp(2.4rem,8vw,4.6rem);color:var(--soft);margin:0;text-shadow:0 0 30px rgba(255,111,165,0.6);}
+  .big{display:block;font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(3.4rem,14vw,8rem);background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite;line-height:1.1;filter:drop-shadow(0 0 18px rgba(255,111,165,0.45));}
+  @keyframes shimmer{to{background-position:200% center;}}
+  .hero p.sub{font-size:1.1rem;max-width:30rem;margin-top:1.4rem;line-height:1.7;opacity:0.85;}
+  .scroll-cue{margin-top:3rem;font-size:0.8rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--soft);opacity:0.6;animation:bob 2s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  .card{background:rgba(255,255,255,0.07);backdrop-filter:blur(14px);border:1px solid rgba(255,179,209,0.3);border-radius:28px;padding:2.8rem 2.2rem;max-width:44rem;width:100%;box-shadow:0 0 60px rgba(255,111,165,0.18);}
+  .card h2{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,4.5vw,2.6rem);color:var(--soft);margin-top:0;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.9rem;margin:2rem 0 1.2rem;}
+  .stat{background:rgba(255,111,165,0.12);border:1px solid rgba(255,179,209,0.35);border-radius:16px;padding:1rem 0.4rem;box-shadow:0 0 22px rgba(255,111,165,0.2);}
+  .stat .num{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.5rem,4vw,2.3rem);color:var(--gold);line-height:1;}
+  .stat .lbl{margin-top:0.4rem;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;opacity:0.75;}
+  .note{font-size:0.95rem;opacity:0.8;margin:0;}
+
+  .section-title{font-family:'Dancing Script',cursive;font-size:clamp(2rem,5.5vw,3rem);color:var(--soft);margin:0 0 2rem;text-shadow:0 0 24px rgba(255,111,165,0.5);}
+  .timeline{max-width:38rem;width:100%;position:relative;padding-left:2rem;text-align:left;}
+  .timeline::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:linear-gradient(var(--rose),var(--gold));border-radius:3px;box-shadow:0 0 12px var(--rose);}
+  .tl{position:relative;background:rgba(255,255,255,0.07);border:1px solid rgba(255,179,209,0.25);border-radius:18px;padding:1.2rem 1.4rem;margin-bottom:1.3rem;backdrop-filter:blur(8px);}
+  .tl::before{content:"💗";position:absolute;left:-2.35rem;top:1.1rem;font-size:1rem;}
+  .tl .when{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);}
+  .tl h3{font-family:'Playfair Display',serif;font-style:italic;margin:0.2rem 0 0.3rem;color:var(--soft);font-size:1.25rem;}
+  .tl p{margin:0;font-size:0.95rem;line-height:1.6;opacity:0.85;}
+  .tl.future{opacity:0.5;}
+
+  /* LETTER BOX */
+  .env-wrap{perspective:900px;}
+  .env{position:relative;width:min(340px,84vw);height:220px;margin:0 auto;cursor:pointer;filter:drop-shadow(0 18px 40px rgba(255,111,165,0.45));transition:transform 0.3s;}
+  .env:hover{transform:translateY(-4px);}
+  .env .back{position:absolute;inset:0;background:#c43e78;border-radius:12px;}
+  .env .front{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#ff8fb8,#e0518a);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2;}
+  .env .flap{position:absolute;top:0;left:0;right:0;height:62%;background:linear-gradient(180deg,#ffa6c6,#f2689c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 0.7s ease,z-index 0s 0.35s;z-index:3;border-radius:12px 12px 0 0;}
+  .env .seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);font-size:2.4rem;z-index:4;transition:opacity 0.3s;animation:pulse 1.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:translate(-50%,-30%) scale(1);}50%{transform:translate(-50%,-30%) scale(1.12);}}
+  .env.open .flap{transform:rotateX(180deg);z-index:1;}
+  .env.open .seal{opacity:0;animation:none;}
+  .tap{margin-top:1.4rem;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--soft);opacity:0.75;transition:opacity 0.4s;}
+  .tap.hide{opacity:0;height:0;margin:0;}
+  .letter{max-height:0;opacity:0;overflow:hidden;transition:max-height 1.2s ease,opacity 0.9s ease 0.3s,margin 0.6s;max-width:40rem;width:100%;margin-top:0;}
+  .letter.show{max-height:1400px;opacity:1;margin-top:2rem;}
+  .paper{background:linear-gradient(180deg,#fff9fc,#ffe9f2);color:#5c2340;border-radius:6px 6px 22px 22px;padding:2.6rem 2.3rem;text-align:left;border-top:8px solid var(--rose);box-shadow:0 0 70px rgba(255,111,165,0.35);}
+  .paper p{font-size:1.08rem;line-height:1.9;margin:0 0 1rem;}
+  .paper p:first-of-type::first-letter{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--rose);float:left;line-height:0.8;padding-right:0.1em;padding-top:0.05em;}
+
+  /* GIFT */
+  .gift{font-size:clamp(5rem,16vw,7.5rem);cursor:pointer;user-select:none;display:inline-block;animation:pulse2 1.6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,111,165,0.6));}
+  @keyframes pulse2{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+  .wish{margin-top:1.4rem;font-family:'Dancing Script',cursive;font-size:clamp(2rem,6vw,3rem);color:var(--gold);min-height:3rem;opacity:0;transition:opacity 0.7s;text-shadow:0 0 24px rgba(246,210,139,0.5);}
+  .wish.show{opacity:1;}
+
+  footer{padding:2.5rem 6vw 3.5rem;text-align:center;position:relative;z-index:1;}
+  footer p{font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--soft);opacity:0.8;margin:0;}
+
+  /* LOCK SCREEN */
+  #lock{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 6vw;overflow-y:auto;}
+  #lock .lk-emoji{font-size:4rem;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,111,165,0.6));}
+  #lock h1{font-family:'Dancing Script',cursive;font-size:clamp(2.2rem,8vw,4rem);color:var(--soft);margin:0.6rem 0 0.4rem;text-shadow:0 0 30px rgba(255,111,165,0.6);}
+  #lock p.lk-sub{max-width:28rem;line-height:1.7;opacity:0.85;margin:0 0 2rem;}
+  #lock .grid{max-width:36rem;width:100%;margin:0 0 1.5rem;}
+  #lock .lk-date{font-size:0.8rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);}
+  body.locked{overflow:hidden;}
+  #site{display:none;}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);}.paper{padding:2rem 1.4rem;}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;}}
+</style>
+</head>
+<body class="locked">
+<div class="sky" id="sky"></div>
+
+<div id="lock">
+  <div class="lk-emoji">🔒💗</div>
+  <h1>Something special is waiting for you</h1>
+  <p class="lk-sub">This gift opens on our one year anniversary. Not a second before 🎀</p>
+  <div class="grid">
+    <div class="stat"><div class="num" id="k1">–</div><div class="lbl">Days</div></div>
+    <div class="stat"><div class="num" id="k2">–</div><div class="lbl">Hours</div></div>
+    <div class="stat"><div class="num" id="k3">–</div><div class="lbl">Minutes</div></div>
+    <div class="stat"><div class="num" id="k4">–</div><div class="lbl">Seconds</div></div>
+  </div>
+  <div class="lk-date">Opens 26 · 12 · 2026</div>
+</div>
+
+<div id="site">
+<section class="hero">
+  <div class="eyebrow">26.12.2025 → 26.12.2026</div>
+  <h1>Our first year<span class="big" id="heroBig">of us 💗</span></h1>
+  <p class="sub" id="heroSub">One whole year since our first conversation. A tiny corner of the internet, just for us.</p>
+  <div class="scroll-cue">scroll down ↓</div>
+</section>
+
+<section>
+  <div class="card">
+    <h2 id="cdTitle">Counting down to our one year 🌸</h2>
+    <div class="grid">
+      <div class="stat"><div class="num" id="n1">–</div><div class="lbl" id="l1">Days</div></div>
+      <div class="stat"><div class="num" id="n2">–</div><div class="lbl" id="l2">Hours</div></div>
+      <div class="stat"><div class="num" id="n3">–</div><div class="lbl" id="l3">Minutes</div></div>
+      <div class="stat"><div class="num" id="n4">–</div><div class="lbl" id="l4">Seconds</div></div>
+    </div>
+    <p class="note" id="cdNote">until 26 December 2026 ✨</p>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Our journey so far</div>
+  <h2 class="section-title">A year, one step at a time</h2>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section>
+  <div class="eyebrow">A letter for Suuuuu</div>
+  <h2 class="section-title">You've got mail 💌</h2>
+  <div class="env-wrap">
+    <div class="env" id="env">
+      <div class="back"></div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">💗</div>
+    </div>
+  </div>
+  <div class="tap" id="tap">tap the envelope to open</div>
+  <div class="letter" id="letter">
+    <div class="paper">
+      <p>One year ago we started talking, and I don't think either of us knew what it would turn into. We went through tough days together, and we'll get through whatever comes together.</p>
+      <p>Thank you for every laugh, every random message, every time you showed up for me without being asked. You made this year better than I could've planned.</p>
+      <p>Here's to our first year, and to all the ones that come after it. 💗</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">One more thing 🎁</h2>
+  <div class="gift" id="gift">🎁</div>
+  <div class="wish" id="wish">i loveee you susu 💗</div>
+</section>
+
+<footer><p>for Suuuuu — 26.12.2025 → forever</p></footer>
+</div>
+
+<script>
+  const start = new Date(2025,11,26,0,0,0);
+  const anniv = new Date(2026,11,26,0,0,0);
+  const pad = n => String(n).padStart(2,'0');
+  const $ = id => document.getElementById(id);
+
+  function tick(){
+    const now = new Date();
+    if(now < anniv){
+      const d = anniv - now;
+      $('n1').textContent = Math.floor(d/86400000);
+      $('n2').textContent = pad(Math.floor(d/3600000)%24);
+      $('n3').textContent = pad(Math.floor(d/60000)%60);
+      $('n4').textContent = pad(Math.floor(d/1000)%60);
+    } else {
+      const d = now - start;
+      $('cdTitle').textContent = 'We made it. One whole year 🎉';
+      $('heroBig').textContent = 'is here 🎉';
+      $('heroSub').textContent = 'One whole year since our first conversation. Happy anniversary 💗';
+      $('n1').textContent = Math.floor(d/86400000).toLocaleString();
+      $('n2').textContent = Math.floor(d/3600000).toLocaleString();
+      $('n3').textContent = Math.floor(d/60000).toLocaleString();
+      $('n4').textContent = Math.floor(d/1000).toLocaleString();
+      $('l1').textContent='Days together'; $('l2').textContent='Hours'; $('l3').textContent='Minutes'; $('l4').textContent='Seconds';
+      $('cdNote').textContent = 'and still counting 💗';
+    }
+  }
+  tick(); setInterval(tick,1000);
+
+  // LOCK until anniversary
+  let unlocked=false;
+  function checkLock(){
+    const now=new Date();
+    if(now<anniv){
+      const d=anniv-now;
+      $('k1').textContent=Math.floor(d/86400000);
+      $('k2').textContent=pad(Math.floor(d/3600000)%24);
+      $('k3').textContent=pad(Math.floor(d/60000)%60);
+      $('k4').textContent=pad(Math.floor(d/1000)%60);
+    } else if(!unlocked){
+      unlocked=true;
+      $('lock').style.display='none';
+      $('site').style.display='block';
+      document.body.classList.remove('locked');
+      window.scrollTo(0,0);
+      tick();
+      burst();
+    }
+  }
+  function burst(){
+    const e=['🎊','✨','💗','🩷','🎀','🌸','💕'];
+    const st=document.createElement('style');
+    st.textContent='@keyframes cf{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-60vh) rotate(360deg);opacity:0;}}';
+    document.head.appendChild(st);
+    for(let i=0;i<30;i++){
+      const el=document.createElement('div');
+      el.style.cssText='position:fixed;font-size:'+(1.2+Math.random()*1.4)+'rem;left:'+(10+Math.random()*80)+'vw;top:65vh;pointer-events:none;z-index:999;animation:cf '+(1.2+Math.random()*1.6)+'s ease-out forwards;animation-delay:'+(Math.random()*0.5)+'s;';
+      el.textContent=e[Math.floor(Math.random()*e.length)];
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),3500);
+    }
+  }
+  checkLock(); setInterval(checkLock,1000);
+
+
+  const fmt = d => d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const add = days => {const d=new Date(start);d.setDate(d.getDate()+days);return d;};
+  const addM = m => new Date(2025,11+m,26);
+  const ms = [
+    {d:start, t:'Day 1 ✨', p:'Where it all started. Our first conversation.'},
+    {d:addM(1), t:'One month 🌷', p:'A month in, and it already felt like we had known each other forever.'},
+    {d:add(100), t:'100 days 💯', p:'A hundred days of talking, laughing and being there for each other.'},
+    {d:addM(6), t:'Six months 🌸', p:'Half a year. Still my favorite person to talk to.'},
+    {d:anniv, t:'One year 💗', p:'Our first year of us. And this is only the beginning.'}
+  ];
+  const now0 = new Date();
+  $('timeline').innerHTML = ms.map(m=>`<div class="tl ${m.d>now0?'future':''}"><div class="when">${fmt(m.d)}</div><h3>${m.t}</h3><p>${m.p}</p></div>`).join('');
+
+  // envelope
+  $('env').addEventListener('click',()=>{
+    const open = $('env').classList.toggle('open');
+    $('letter').classList.toggle('show',open);
+    $('tap').classList.toggle('hide',open);
+  });
+
+  // gift + confetti
+  let opened=false;
+  $('gift').addEventListener('click',()=>{
+    opened=!opened;
+    $('gift').textContent = opened?'🎉':'🎁';
+    $('wish').classList.toggle('show',opened);
+    if(opened){
+      const e=['🎊','✨','💗','🩷','🎀','🌸','💕'];
+      const s=document.createElement('style');
+      s.textContent='@keyframes cf{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-60vh) rotate(360deg);opacity:0;}}';
+      document.head.appendChild(s);
+      for(let i=0;i<24;i++){
+        const el=document.createElement('div');
+        el.style.cssText='position:fixed;font-size:'+(1.2+Math.random()*1.4)+'rem;left:'+(15+Math.random()*70)+'vw;top:60vh;pointer-events:none;z-index:999;animation:cf '+(1+Math.random()*1.5)+'s ease-out forwards;animation-delay:'+(Math.random()*0.4)+'s;';
+        el.textContent=e[Math.floor(Math.random()*e.length)];
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),3000);
+      }
+    }
+  });
+
+  // stars + floating hearts
+  const sky=$('sky');
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    s.style.animationDuration=(2+Math.random()*3)+'s';
+    sky.appendChild(s);
+  }
+  const em=['💗','🎀','✨','🩷','💌','🌸'];
+  for(let i=0;i<(window.innerWidth<600?10:18);i++){
+    const el=document.createElement('div');
+    el.className='deco';
+    el.textContent=em[Math.floor(Math.random()*em.length)];
+    el.style.fontSize=(1+Math.random()*1.4)+'rem';
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDuration=(12+Math.random()*14)+'s';
+    el.style.animationDelay=(-Math.random()*20)+'s';
+    sky.appendChild(el);
+  }
+</script>
+</body>
+</html>

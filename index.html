@@ -47,7 +47,8 @@
 
   /* LETTER BOX */
   .env-wrap{perspective:900px;}
-  .env{position:relative;width:min(340px,84vw);height:220px;margin:0 auto;cursor:pointer;filter:drop-shadow(0 18px 40px rgba(255,111,165,0.45));transition:transform 0.3s;}
+  .env{position:relative;width:min(340px,84vw);height:220px;margin:0 auto;cursor:pointer;filter:drop-shadow(0 18px 40px rgba(255,111,165,0.45));transition:transform 0.3s,margin-top 0.7s ease;}
+  .env.open{margin-top:150px;}
   .env:hover{transform:translateY(-4px);}
   .env .back{position:absolute;inset:0;background:#c43e78;border-radius:12px;}
   .env .front{position:absolute;inset:0;border-radius:12px;background:linear-gradient(160deg,#ff8fb8,#e0518a);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2;}
@@ -59,7 +60,7 @@
   .tap{margin-top:1.4rem;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--soft);opacity:0.75;transition:opacity 0.4s;}
   .tap.hide{opacity:0;height:0;margin:0;}
   .letter{max-height:0;opacity:0;overflow:hidden;transition:max-height 1.2s ease,opacity 0.9s ease 0.3s,margin 0.6s;max-width:40rem;width:100%;margin-top:0;}
-  .letter.show{max-height:1400px;opacity:1;margin-top:2rem;}
+  .letter.show{max-height:3500px;opacity:1;margin-top:2rem;}
   .paper{background:linear-gradient(180deg,#fff9fc,#ffe9f2);color:#5c2340;border-radius:6px 6px 22px 22px;padding:2.6rem 2.3rem;text-align:left;border-top:8px solid var(--rose);box-shadow:0 0 70px rgba(255,111,165,0.35);}
   .paper p{font-size:1.08rem;line-height:1.9;margin:0 0 1rem;}
   .paper p:first-of-type::first-letter{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--rose);float:left;line-height:0.8;padding-right:0.1em;padding-top:0.05em;}
@@ -82,12 +83,49 @@
   #lock .lk-date{font-size:0.8rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);}
   body.locked{overflow:hidden;}
   #site{display:none;}
-  @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);}.paper{padding:2rem 1.4rem;}}
+
+  /* SPECIAL OPENING */
+  #intro{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6vh 6vw;background:radial-gradient(circle at 50% 40%,#7a1f4f 0%,#2a0e3a 55%,#14071f 100%);opacity:0;transition:opacity 1s ease;overflow:hidden;}
+  #intro.show{opacity:1;}
+  #intro.leave{opacity:0;}
+  #intro .in-heart{font-size:clamp(6rem,26vw,11rem);transform:scale(0);filter:drop-shadow(0 0 50px rgba(255,111,165,0.9));position:relative;z-index:2;}
+  #intro.show .in-heart{animation:pop 0.9s cubic-bezier(.2,1.7,.4,1) 0.2s forwards,beat 1.1s ease-in-out 1.1s infinite;}
+  @keyframes pop{0%{transform:scale(0) rotate(-20deg);}100%{transform:scale(1) rotate(0);}}
+  @keyframes beat{0%,100%{transform:scale(1);}15%{transform:scale(1.18);}30%{transform:scale(1);}45%{transform:scale(1.12);}}
+  #intro h1{font-family:'Dancing Script',cursive;font-size:clamp(2.4rem,9vw,4.6rem);color:var(--soft);margin:0.4rem 0;text-shadow:0 0 32px rgba(255,111,165,0.7);opacity:0;transform:translateY(20px);transition:all 1s ease 0.8s;}
+  #intro .in-date{font-size:0.9rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity 1s ease 1.6s;}
+  #intro p{max-width:26rem;line-height:1.7;opacity:0;transition:opacity 1s ease 2.4s;margin:1rem 0 2rem;}
+  #intro button{font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;background:linear-gradient(90deg,var(--rose),#c23d6b);border:none;border-radius:50px;padding:0.95rem 2.4rem;cursor:pointer;box-shadow:0 0 36px rgba(255,111,165,0.6);opacity:0;transition:opacity 1s ease 3.2s,transform 0.2s;}
+  #intro button:hover{transform:scale(1.06);}
+  #intro.show h1{opacity:1;transform:none;}
+  #intro.show .in-date,#intro.show p,#intro.show button{opacity:1;}
+  .rain{position:absolute;bottom:-3rem;pointer-events:none;animation:rise linear forwards;}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0;}}
+
+  .boomheart{position:fixed;z-index:70;pointer-events:none;animation:boomOut var(--t) cubic-bezier(.12,.75,.3,1) forwards;}
+  @keyframes boomOut{0%{transform:translate(-50%,-50%) scale(0.2) rotate(0);opacity:1;}70%{opacity:1;}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(var(--s)) rotate(var(--r));opacity:0;}}
+  .ring{position:fixed;z-index:65;width:22px;height:22px;border:4px solid rgba(255,179,209,0.95);border-radius:50%;pointer-events:none;box-shadow:0 0 30px rgba(255,111,165,0.9);transform:translate(-50%,-50%) scale(0);animation:ringOut 1.5s ease-out forwards;}
+  @keyframes ringOut{to{transform:translate(-50%,-50%) scale(70);opacity:0;border-width:1px;}}
+  .flash{position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(circle,#fff 0%,#ffb3d1 35%,rgba(255,111,165,0) 70%);animation:flashA 0.9s ease-out forwards;}
+  @keyframes flashA{0%{opacity:0.95;}100%{opacity:0;}}
+  #intro.shake{animation:shk 0.5s ease;}
+  @keyframes shk{0%,100%{transform:translate(0);}15%{transform:translate(-9px,6px);}30%{transform:translate(8px,-7px);}45%{transform:translate(-6px,-5px);}60%{transform:translate(7px,5px);}80%{transform:translate(-3px,2px);}}
+  .grid.six{grid-template-columns:repeat(6,1fr);gap:0.6rem;}
+  .grid.six .stat{padding:0.9rem 0.2rem;}
+  @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);}.grid.six{grid-template-columns:repeat(3,1fr);}.paper{padding:2rem 1.4rem;}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;}}
 </style>
 </head>
 <body class="locked">
 <div class="sky" id="sky"></div>
+
+<div id="intro">
+  <div class="in-heart">💗</div>
+  <div class="in-date">26 · 12 · 2026</div>
+  <h1>Our day is finally here</h1>
+  <p>One year ago we started talking. Today, this is yours.</p>
+  <button id="enter">Open your gift 💗</button>
+</div>
 
 <div id="lock">
   <div class="lk-emoji">🔒💗</div>
@@ -112,14 +150,16 @@
 
 <section>
   <div class="card">
-    <h2 id="cdTitle">Counting down to our one year 🌸</h2>
-    <div class="grid">
-      <div class="stat"><div class="num" id="n1">–</div><div class="lbl" id="l1">Days</div></div>
-      <div class="stat"><div class="num" id="n2">–</div><div class="lbl" id="l2">Hours</div></div>
-      <div class="stat"><div class="num" id="n3">–</div><div class="lbl" id="l3">Minutes</div></div>
-      <div class="stat"><div class="num" id="n4">–</div><div class="lbl" id="l4">Seconds</div></div>
+    <h2 id="cdTitle">Our time together 💗</h2>
+    <div class="grid six">
+      <div class="stat"><div class="num" id="n1">–</div><div class="lbl" id="l1">Years</div></div>
+      <div class="stat"><div class="num" id="n2">–</div><div class="lbl" id="l2">Months</div></div>
+      <div class="stat"><div class="num" id="n3">–</div><div class="lbl" id="l3">Days</div></div>
+      <div class="stat"><div class="num" id="n4">–</div><div class="lbl" id="l4">Hours</div></div>
+      <div class="stat"><div class="num" id="n5">–</div><div class="lbl" id="l5">Minutes</div></div>
+      <div class="stat"><div class="num" id="n6">–</div><div class="lbl" id="l6">Seconds</div></div>
     </div>
-    <p class="note" id="cdNote">until 26 December 2026 ✨</p>
+    <p class="note" id="cdNote">since 26 December 2025, and still counting 💗</p>
   </div>
 </section>
 
@@ -145,7 +185,9 @@
     <div class="paper">
       <p>One year ago we started talking, and I don't think either of us knew what it would turn into. We went through tough days together, and we'll get through whatever comes together.</p>
       <p>Thank you for every laugh, every random message, every time you showed up for me without being asked. You made this year better than I could've planned.</p>
-      <p>Here's to our first year, and to all the ones that come after it. 💗</p>
+      <p>You deserve every good thing that's coming your way, and I'll be cheering for you every single step.</p>
+      <p>Thank you for being exactly who you are.</p>
+      <p>Here's to our first year, and to all the ones that come after it. Whatever comes next, I'm right here beside you. 💗</p>
     </div>
   </div>
 </section>
@@ -167,24 +209,22 @@
 
   function tick(){
     const now = new Date();
-    if(now < anniv){
-      const d = anniv - now;
-      $('n1').textContent = Math.floor(d/86400000);
-      $('n2').textContent = pad(Math.floor(d/3600000)%24);
-      $('n3').textContent = pad(Math.floor(d/60000)%60);
-      $('n4').textContent = pad(Math.floor(d/1000)%60);
-    } else {
-      const d = now - start;
-      $('cdTitle').textContent = 'We made it. One whole year 🎉';
+    if(now >= anniv){
       $('heroBig').textContent = 'is here 🎉';
       $('heroSub').textContent = 'One whole year since our first conversation. Happy anniversary 💗';
-      $('n1').textContent = Math.floor(d/86400000).toLocaleString();
-      $('n2').textContent = Math.floor(d/3600000).toLocaleString();
-      $('n3').textContent = Math.floor(d/60000).toLocaleString();
-      $('n4').textContent = Math.floor(d/1000).toLocaleString();
-      $('l1').textContent='Days together'; $('l2').textContent='Hours'; $('l3').textContent='Minutes'; $('l4').textContent='Seconds';
-      $('cdNote').textContent = 'and still counting 💗';
     }
+    const to = now < start ? start : now;
+    let y = to.getFullYear()-start.getFullYear();
+    let m = to.getMonth()-start.getMonth();
+    if(to.getDate() < start.getDate()) m--;
+    if(m < 0){ y--; m += 12; }
+    const anchor = new Date(start.getFullYear()+y, start.getMonth()+m, start.getDate());
+    const rem = to - anchor;
+    const vals = [y, m, Math.floor(rem/86400000), Math.floor(rem/3600000)%24, Math.floor(rem/60000)%60, Math.floor(rem/1000)%60];
+    ['n1','n2','n3','n4','n5','n6'].forEach((id,i)=>{ $(id).textContent = i>=3 ? pad(vals[i]) : vals[i]; });
+    $('l1').textContent = y===1 ? 'Year' : 'Years';
+    $('l2').textContent = m===1 ? 'Month' : 'Months';
+    $('l3').textContent = vals[2]===1 ? 'Day' : 'Days';
   }
   tick(); setInterval(tick,1000);
 
@@ -200,27 +240,80 @@
       $('k4').textContent=pad(Math.floor(d/1000)%60);
     } else if(!unlocked){
       unlocked=true;
-      $('lock').style.display='none';
+      showIntro();
+    }
+  }
+
+  // special opening: BOOM hearts
+  let rainTimer, boomTimer;
+  function boom(x,y,n,withRings){
+    const e=['💗','💖','💕','💞','🩷','❤️','💓'];
+    const reach=Math.max(innerWidth,innerHeight);
+    const f=document.createElement('div');f.className='flash';document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+    if(withRings){
+      for(let r=0;r<3;r++){
+        const ring=document.createElement('div');ring.className='ring';
+        ring.style.left=x+'px';ring.style.top=y+'px';ring.style.animationDelay=(r*0.18)+'s';
+        document.body.appendChild(ring);setTimeout(()=>ring.remove(),2200);
+      }
+    }
+    const it=$('intro');it.classList.remove('shake');void it.offsetWidth;it.classList.add('shake');
+    for(let i=0;i<n;i++){
+      const h=document.createElement('div');h.className='boomheart';
+      const a=Math.random()*Math.PI*2, d=reach*(0.15+Math.random()*0.65);
+      h.style.left=x+'px';h.style.top=y+'px';
+      h.style.fontSize=(1.2+Math.random()*2.6)+'rem';
+      h.style.setProperty('--dx',Math.cos(a)*d+'px');
+      h.style.setProperty('--dy',Math.sin(a)*d+'px');
+      h.style.setProperty('--s',(0.7+Math.random()*1.3));
+      h.style.setProperty('--r',(Math.random()*540-270)+'deg');
+      h.style.setProperty('--t',(1.2+Math.random()*1.6)+'s');
+      h.textContent=e[Math.floor(Math.random()*e.length)];
+      document.body.appendChild(h);setTimeout(()=>h.remove(),3200);
+    }
+  }
+  function heartCenter(){
+    const r=document.querySelector('#intro .in-heart').getBoundingClientRect();
+    return [r.left+r.width/2, r.top+r.height/2];
+  }
+  function showIntro(){
+    $('lock').style.display='none';
+    const it=$('intro');
+    it.style.display='flex';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>it.classList.add('show')));
+    setTimeout(()=>{const [x,y]=heartCenter();boom(x,y,90,true);},500);
+    setTimeout(()=>{const [x,y]=heartCenter();boom(x,y,60,true);},2300);
+    boomTimer=setInterval(()=>{
+      boom(innerWidth*(0.15+Math.random()*0.7),innerHeight*(0.2+Math.random()*0.5),26,false);
+    },2800);
+    const e=['💗','💖','💕','🩷','✨','🌸'];
+    rainTimer=setInterval(()=>{
+      const h=document.createElement('div');
+      h.className='rain';
+      h.textContent=e[Math.floor(Math.random()*e.length)];
+      h.style.left=Math.random()*100+'vw';
+      h.style.fontSize=(1+Math.random()*2)+'rem';
+      h.style.animationDuration=(4+Math.random()*5)+'s';
+      it.appendChild(h);
+      setTimeout(()=>h.remove(),10000);
+    },160);
+  }
+  $('enter').addEventListener('click',(ev)=>{
+    clearInterval(rainTimer);clearInterval(boomTimer);
+    const r=ev.currentTarget.getBoundingClientRect();
+    boom(r.left+r.width/2,r.top+r.height/2,160,true);
+    setTimeout(()=>{const [x,y]=[innerWidth/2,innerHeight/2];boom(x,y,80,true);},350);
+    $('intro').classList.add('leave');
+    setTimeout(()=>{
+      $('intro').style.display='none';
       $('site').style.display='block';
       document.body.classList.remove('locked');
       window.scrollTo(0,0);
       tick();
-      burst();
-    }
-  }
-  function burst(){
-    const e=['🎊','✨','💗','🩷','🎀','🌸','💕'];
-    const st=document.createElement('style');
-    st.textContent='@keyframes cf{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-60vh) rotate(360deg);opacity:0;}}';
-    document.head.appendChild(st);
-    for(let i=0;i<30;i++){
-      const el=document.createElement('div');
-      el.style.cssText='position:fixed;font-size:'+(1.2+Math.random()*1.4)+'rem;left:'+(10+Math.random()*80)+'vw;top:65vh;pointer-events:none;z-index:999;animation:cf '+(1.2+Math.random()*1.6)+'s ease-out forwards;animation-delay:'+(Math.random()*0.5)+'s;';
-      el.textContent=e[Math.floor(Math.random()*e.length)];
-      document.body.appendChild(el);
-      setTimeout(()=>el.remove(),3500);
-    }
-  }
+      heartBurst(40);
+    },1300);
+  });
   checkLock(); setInterval(checkLock,1000);
 
 
@@ -244,25 +337,26 @@
     $('tap').classList.toggle('hide',open);
   });
 
-  // gift + confetti
+  // gift -> hearts
+  function heartBurst(n){
+    const e=['💗','💖','💕','💞','🩷','❤️'];
+    const st=document.createElement('style');
+    st.textContent='@keyframes hf{0%{transform:translateY(0) scale(0.6);opacity:1;}100%{transform:translateY(-70vh) scale(1.2) rotate(25deg);opacity:0;}}';
+    document.head.appendChild(st);
+    for(let i=0;i<n;i++){
+      const el=document.createElement('div');
+      el.style.cssText='position:fixed;font-size:'+(1.4+Math.random()*1.8)+'rem;left:'+(8+Math.random()*84)+'vw;top:'+(60+Math.random()*25)+'vh;pointer-events:none;z-index:999;animation:hf '+(1.6+Math.random()*1.8)+'s ease-out forwards;animation-delay:'+(Math.random()*0.6)+'s;';
+      el.textContent=e[Math.floor(Math.random()*e.length)];
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),4500);
+    }
+  }
   let opened=false;
   $('gift').addEventListener('click',()=>{
     opened=!opened;
-    $('gift').textContent = opened?'🎉':'🎁';
+    $('gift').textContent = opened?'💗':'🎁';
     $('wish').classList.toggle('show',opened);
-    if(opened){
-      const e=['🎊','✨','💗','🩷','🎀','🌸','💕'];
-      const s=document.createElement('style');
-      s.textContent='@keyframes cf{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(-60vh) rotate(360deg);opacity:0;}}';
-      document.head.appendChild(s);
-      for(let i=0;i<24;i++){
-        const el=document.createElement('div');
-        el.style.cssText='position:fixed;font-size:'+(1.2+Math.random()*1.4)+'rem;left:'+(15+Math.random()*70)+'vw;top:60vh;pointer-events:none;z-index:999;animation:cf '+(1+Math.random()*1.5)+'s ease-out forwards;animation-delay:'+(Math.random()*0.4)+'s;';
-        el.textContent=e[Math.floor(Math.random()*e.length)];
-        document.body.appendChild(el);
-        setTimeout(()=>el.remove(),3000);
-      }
-    }
+    if(opened) heartBurst(36);
   });
 
   // stars + floating hearts
